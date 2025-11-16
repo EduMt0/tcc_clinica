@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clínica Saúde Total</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="loginScreen" class="login-screen">
+        <div class="login-container">
+            <div class="login-card">
+                <div class="login-tabs">
+                    <button class="tab-btn active" onclick="switchTab('paciente')">Paciente</button>
+                    <button class="tab-btn" onclick="switchTab('medico')">Médico</button>
+                    <button class="tab-btn" onclick="switchTab('admin')">Administrativo</button>
+                </div>
+                
+                <div class="login-content">
+                    <h2 id="loginTitle">Login do Paciente</h2>
+                    
+                    <form id="loginForm" onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="password">Senha</label>
+                            <input type="password" id="password" name="password" required>
+                        </div>
+                        
+                        <button type="submit" class="login-btn">Entrar</button>
+                    </form>
+                    <p style="text-align: center; margin-top: 15px;">
+                        <a href="cadastro.html" style="color: #3b82f6; text-decoration: none;">Não tem conta? Cadastre-se</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="mainApp" class="main-app" style="display: none;">
+        <header class="header">
+            <div class="header-content">
+                <h1 class="clinic-name">Clínica Saúde Total</h1>
+                <div class="header-right">
+                    <span class="welcome-text">Bem-vindo, <span id="userName"></span></span>
+                    <button class="logout-btn" onclick="logout()">Sair</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="container">
+                <h2 class="page-title">Minhas Consultas</h2>
+                
+                <button class="btn-primary" onclick="openScheduler()">Agendar Consulta</button>
+                
+                <div class="table-container">
+                    <table class="appointments-table">
+                        <thead>
+                            <tr>
+                                <th>Data</th>
+                                <th>Hora</th>
+                                <th>Especialidade</th>
+                                <th>Médico</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="appointmentsTableBody">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <div id="schedulerModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modalTitle">Agendar Nova Consulta</h3>
+                    <span class="close" onclick="closeScheduler()">&times;</span>
+                </div>
+                
+                <div class="scheduler-steps">
+                    <div id="step1" class="step active">
+                        <h4>Selecione o Médico</h4>
+                        <div class="doctors-grid">
+                            <div class="doctor-card" onclick="selectDoctor('Dr. João Silva', 'Cardiologia', this)">
+                                <div class="doctor-info">
+                                    <h5>Dr. João Silva</h5>
+                                    <p>Cardiologia</p>
+                                </div>
+                            </div>
+                            <div class="doctor-card" onclick="selectDoctor('Dra. Maria Santos', 'Dermatologia', this)">
+                                <div class="doctor-info">
+                                    <h5>Dra. Maria Santos</h5>
+                                    <p>Dermatologia</p>
+                                </div>
+                            </div>
+                            <div class="doctor-card" onclick="selectDoctor('Dr. Pedro Costa', 'Clínico Geral', this)">
+                                <div class="doctor-info">
+                                    <h5>Dr. Pedro Costa</h5>
+                                    <p>Clínico Geral</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="step2" class="step">
+                        <h4>Selecione a Data</h4>
+                        <div class="calendar-container">
+                            <div class="calendar-header">
+                                <button onclick="previousMonth()">&lt;</button>
+                                <span id="currentMonth"></span>
+                                <button onclick="nextMonth()">&gt;</button>
+                            </div>
+                            <div class="calendar-grid" id="calendarGrid">
+                                </div>
+                        </div>
+                    </div>
+
+                    <div id="step3" class="step">
+                        <h4>Selecione o Horário</h4>
+                        <div class="time-slots">
+                            <button class="time-slot" onclick="selectTime('08:00', this)">08:00</button>
+                            <button class="time-slot" onclick="selectTime('09:00', this)">09:00</button>
+                            <button class="time-slot" onclick="selectTime('10:00', this)">10:00</button>
+                            <button class="time-slot" onclick="selectTime('11:00', this)">11:00</button>
+                            <button class="time-slot" onclick="selectTime('14:00', this)">14:00</button>
+                            <button class="time-slot" onclick="selectTime('15:00', this)">15:00</button>
+                            <button class="time-slot" onclick="selectTime('16:00', this)">16:00</button>
+                            <button class="time-slot" onclick="selectTime('17:00', this)">17:00</button>
+                        </div>
+                    </div>
+
+                    <div id="step4" class="step">
+                        <h4>Confirmar Agendamento</h4>
+                        <div class="confirmation-details">
+                            <p><strong>Médico:</strong> <span id="confirmDoctor"></span></p>
+                            <p><strong>Especialidade:</strong> <span id="confirmSpecialty"></span></p>
+                            <p><strong>Data:</strong> <span id="confirmDate"></span></p>
+                            <p><strong>Horário:</strong> <span id="confirmTime"></span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button id="prevBtn" onclick="previousStep()" style="display: none;">Anterior</button>
+                    <button id="nextBtn" onclick="nextStep()" disabled>Próximo</button>
+                    <button id="confirmBtn" onclick="confirmAppointment()" style="display: none;">Confirmar</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="toast" class="toast"></div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
